@@ -1,0 +1,73 @@
+{
+  "title": "River Crossing licenses go on sale",
+  "note": "Cut a River Crossing license from six to three. Two extra copies plus one Night Atlas copy now clear all 11 excess holds for 11 budget units.",
+  "input": {
+    "settings": [
+      {
+        "budget": 12
+      }
+    ],
+    "titles": [
+      {
+        "title": "River Crossing",
+        "holds": 17,
+        "copies": 2,
+        "target": 5,
+        "price": 3,
+        "cap": 2
+      },
+      {
+        "title": "Night Atlas",
+        "holds": 8,
+        "copies": 1,
+        "target": 4,
+        "price": 5,
+        "cap": 1
+      },
+      {
+        "title": "Blue Hour",
+        "holds": 3,
+        "copies": 1,
+        "target": 4,
+        "price": 3,
+        "cap": 1
+      }
+    ]
+  },
+  "table": "purchases",
+  "expected": [
+    {
+      "title": "River Crossing",
+      "before": 7,
+      "extra": 2,
+      "cost": 6,
+      "after": 0,
+      "capReached": true,
+      "reductionWithOneMore": 0,
+      "additionalBudget": "",
+      "totalCopies": 4
+    },
+    {
+      "title": "Night Atlas",
+      "before": 4,
+      "extra": 1,
+      "cost": 5,
+      "after": 0,
+      "capReached": true,
+      "reductionWithOneMore": 0,
+      "additionalBudget": "",
+      "totalCopies": 2
+    },
+    {
+      "title": "Blue Hour",
+      "before": 0,
+      "extra": 0,
+      "cost": 0,
+      "after": 0,
+      "capReached": false,
+      "reductionWithOneMore": 0,
+      "additionalBudget": "",
+      "totalCopies": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Hold Relief",
+  "slug": "hold-relief",
+  "job": "Help a librarian allocate a limited acquisition budget among titles whose waiting lists exceed local targets.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "At a library acquisitions meeting you have room for a few extra licenses. A title with 17 holds, two copies and a target of five holds per copy has seven excess holds. A third copy removes five of that excess and a fourth removes two.",
+  "tables": {
+    "settings": "One row with budget in whole local currency units for the purchasing period.",
+    "titles": "Use a unique title code, holds for outstanding requests, copies for active licenses, target for allowed holds per copy, price per extra license and cap for the most extra licenses permitted. Use whole counts and positive prices and targets."
+  },
+  "method": "For each title enumerate purchase counts from zero through its cap, stopping when excess reaches zero. Combine those choices by total spend using a budget table. Retain the greatest reduction in excess at each spend and pick the cheapest maximum, keeping the first tie. Limit budget to 10,000 units, 80 titles and 20 extra copies per title.",
+  "handoff": "Review purchases for quantities and remaining excess and summary for total spend and unused budget. Compare a tighter cap or a different target before asking acquisitions to check prices.",
+  "limits": "Holds above target measure queue pressure. They do not predict exact waiting time. Prices must cover comparable license terms.",
+  "checks": "An affordable third copy in the example leaves two excess holds. A title already meeting target gets zero extras even with spare budget.",
+  "pilot": "Replay a prior purchase round using its actual prices and compare excess removed per unit spent with staff selections.",
+  "review": {
+    "change": "Added ranked top-ups showing how much extra budget each remaining title needs to reach target under either order.",
+    "guide": "Filter nextClearance by priority. The first affordable route uses any unspent funds before counting extraBudget. A blank amount marks a title blocked by its purchase cap.",
+    "test": "With six budget units and a four-unit copy already ordered, a second copy clearing four holds needs two additional units. A title above its cap has no quoted top-up.",
+    "limit": "Each top-up keeps the base order intact and can use the same unspent funds. Recalculate before combining purchases."
+  },
+  "upgrade": {
+    "table": "orderComparison",
+    "title": "Compare two acquisition priorities",
+    "guide": "Compare titlesCleared and reduction at the same budget. Use titleTradeoffs to see which copy counts change when more queues reaching target takes priority.",
+    "example": "With ten units, one ten-unit license can remove eight excess holds on a single title. Two five-unit licenses that each remove three instead clear two titles and remove six holds.",
+    "change": "Added a second exact order that prioritizes clearing more titles before reducing total excess and minimizing spend.",
+    "limit": "A title already within target does not count as cleared. Holds measure demand and cannot determine waiting time."
+  },
+  "tip": "Check whether the license cap is reached. The reduction from one more copy is hypothetical if the cap blocks the purchase."
+}

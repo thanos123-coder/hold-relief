@@ -1,0 +1,33 @@
+{
+  "settings": [
+    {
+      "budget": 12
+    }
+  ],
+  "titles": [
+    {
+      "title": "River Crossing",
+      "holds": 17,
+      "copies": 2,
+      "target": 5,
+      "price": 6,
+      "cap": 2
+    },
+    {
+      "title": "Night Atlas",
+      "holds": 8,
+      "copies": 1,
+      "target": 4,
+      "price": 5,
+      "cap": 1
+    },
+    {
+      "title": "Blue Hour",
+      "holds": 3,
+      "copies": 1,
+      "target": 4,
+      "price": 3,
+      "cap": 1
+    }
+  ]
+}
